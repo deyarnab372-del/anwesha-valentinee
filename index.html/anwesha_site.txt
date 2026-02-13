@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anwesha ❤️</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    font-family: 'Georgia', serif;
+    background: #000;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+section {
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 50px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+p {
+    max-width: 700px;
+    margin: 20px auto;
+    line-height: 1.6;
+    font-size: 18px;
+}
+
+.slideshow {
+    max-width: 400px;
+    margin: 40px auto;
+    position: relative;
+}
+
+.slide {
+    display: none;
+}
+
+.slide img {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 0 30px crimson;
+}
+
+button {
+    padding: 14px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    background: crimson;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: darkred;
+    transform: scale(1.05);
+}
+
+.hidden {
+    display: none;
+    margin-top: 25px;
+    font-size: 20px;
+    color: pink;
+}
+
+.countdown {
+    font-size: 22px;
+    margin-top: 20px;
+}
+
+/* Rose Petals */
+.petal {
+    position: fixed;
+    top: -10px;
+    width: 12px;
+    height: 12px;
+    background: crimson;
+    border-radius: 50%;
+    opacity: 0.7;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}
+
+footer {
+    padding: 40px;
+    font-size: 14px;
+    opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="assets/teri.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+    <h1 id="typing"></h1>
+    <h2>1.5 Years of Us</h2>
+    <p>
+        From the first smile to today,
+        you became my safest place.
+        Like a Bargad tree,
+        we will always stand for each other,
+        whatever the circumstance is.
+    </p>
+</section>
+
+<section>
+    <h2>Our Beautiful Moments ✨</h2>
+
+    <div class="slideshow">
+        <div class="slide"><img src="assets/her1.jpg"></div>
+        <div class="slide"><img src="assets/her2.jpg"></div>
+        <div class="slide"><img src="assets/her3.jpg"></div>
+        <div class="slide"><img src="assets/us1.jpg"></div>
+        <div class="slide"><img src="assets/us2.jpg"></div>
+    </div>
+</section>
+
+<section>
+    <h2>Countdown to 2 Years ⏳</h2>
+    <div class="countdown" id="countdown"></div>
+</section>
+
+<section>
+    <button onclick="startExperience()">Tap to Begin ❤️</button>
+    <div id="secret" class="hidden">
+        Would you like to be the inside stuffing of my life,
+        just like the momos you like the most? 🥟❤️
+    </div>
+</section>
+
+<footer>
+    I Choose You. Again. And Again.
+</footer>
+
+<script>
+
+// Typing effect
+var text = "Anwesha Chakraborty ❤️";
+var i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 80);
+    }
+}
+typeWriter();
+
+// Slideshow
+var slideIndex = 0;
+showSlides();
+function showSlides() {
+    var slides = document.getElementsByClassName("slide");
+    for (var i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1 }
+    slides[slideIndex-1].style.display = "block";
+    setTimeout(showSlides, 3000);
+}
+
+// Countdown (CHANGE THIS DATE)
+var anniversary = new Date("August 20, 2026 00:00:00").getTime();
+
+setInterval(function() {
+    var now = new Date().getTime();
+    var distance = anniversary - now;
+    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    document.getElementById("countdown").innerHTML =
+    days + " days left until 2 beautiful years ❤️";
+}, 1000);
+
+// Start experience
+function startExperience() {
+    document.getElementById("secret").style.display = "block";
+    document.getElementById("bgMusic").play();
+}
+
+// Petals
+for (let i = 0; i < 25; i++) {
+    let petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    document.body.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
